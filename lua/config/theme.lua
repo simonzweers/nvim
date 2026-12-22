@@ -98,11 +98,11 @@ local hostname = vim.fn.hostname()
 
 -- print("hostname: " .. hostname)
 
-vim.cmd(string.format("colorscheme %s", "flexoki-dark"))
-vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
-vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none" })
-vim.api.nvim_set_hl(0, "Pmenu", { bg = "none" })
+vim.cmd(string.format("colorscheme %s", "onedark"))
+-- vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+-- vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+-- vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none" })
+-- vim.api.nvim_set_hl(0, "Pmenu", { bg = "none" })
 -- if hostname == "simon-pc-opensuse" then
 -- else
 -- 	set_theme(5)
