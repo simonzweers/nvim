@@ -1,4 +1,5 @@
 vim.o.background = "dark" -- or "light" for light mode
+vim.o.winborder = "rounded"
 
 local themes = {
 	--"gruvbox",

@@ -12,12 +12,13 @@ return {
 				bash = { "shellcheck" },
 				sh = { "shellcheck" },
 				cpp = { "cpplint" },
+				c = { "clangtidy" },
 			}
 
 			--------------------------------------------------------------------
 			-- TOGGLE: Enable/Disable linting
 			--------------------------------------------------------------------
-			local lint_enabled = false
+			local lint_enabled = true
 
 			local function toggle_lint()
 				lint_enabled = not lint_enabled

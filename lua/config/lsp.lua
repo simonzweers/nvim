@@ -69,11 +69,7 @@ local function on_attach(client, bufnr)
 	})
 
 	vim.keymap.set("n", "<leader>chs", function()
-		vim.lsp.buf.execute_command({
-			command = "clangd.switch_source_header",
-			arguments = {},
-			title = "",
-		})
+		vim.cmd(":ClangdSwitchSourceHeader")
 	end, { desc = "Switch between source and header" })
 
 	wk.add({
@@ -123,7 +119,14 @@ vim.filetype.add({
 })
 
 vim.lsp.config["clangd"] = {
-	cmd = { "clangd", "--completion-style=detailed" },
+	cmd = {
+		"clangd",
+		"--completion-style=detailed",
+		"--background-index",
+		"--clang-tidy",
+		"-clang-tidy-checks=*",
+		"--header-insertion=iwyu",
+	},
 	on_attach = on_attach,
 }
 

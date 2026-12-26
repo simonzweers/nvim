@@ -22,7 +22,6 @@ return {
 				padding = 1,
 				max_height = 0.7,
 				max_width = 0.7,
-				border = "border",
 			},
 		})
 
