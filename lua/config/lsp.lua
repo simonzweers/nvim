@@ -160,6 +160,10 @@ local servers = {
 	"verible",
 }
 
+vim.lsp.config("*", {
+	capabilities = require("blink.cmp").get_lsp_capabilities(),
+})
+
 for _, server in ipairs(servers) do
 	vim.lsp.enable(server)
 end
