@@ -1,26 +1,16 @@
 return {
 	{
 		"L3MON4D3/LuaSnip",
-		event = "VeryLazy",
-		dependencies = {
-			"rafamadriz/friendly-snippets",
-			"saadparwaiz1/cmp_luasnip",
-		},
-	},
-	{
-		"hrsh7th/nvim-cmp",
-		event = "VeryLazy",
-		dependencies = {
-			"hrsh7th/cmp-nvim-lsp",
-		},
+		version = "v2.*",
+		dependencies = { "rafamadriz/friendly-snippets" },
 		config = function()
-			local cmp = require("cmp")
-			local cmp_select = { behavior = cmp.SelectBehavior.Select }
-			require("luasnip").config.set_config({ enable_autosnippets = true })
+			local luasnip = require("luasnip")
+			luasnip.config.set_config({ enable_autosnippets = true })
 			require("luasnip.loaders.from_vscode").lazy_load()
 			require("luasnip.loaders.from_lua").lazy_load({ paths = vim.fn.stdpath("config") .. "/luasnippets" })
-			local luasnip = require("luasnip")
 
+			-- Kept from your old config. blink's keymaps below use "fallback",
+			-- so these still work when the completion menu is closed.
 			vim.keymap.set({ "i" }, "<C-L>", function()
 				luasnip.expand()
 			end, { silent = true })
@@ -30,52 +20,77 @@ return {
 			vim.keymap.set({ "i", "s" }, "<C-J>", function()
 				luasnip.jump(-1)
 			end, { silent = true })
+		end,
+	},
+	{
+		"saghen/blink.cmp",
+		version = "1.*", -- prebuilt fuzzy-matcher binary, no Rust toolchain needed
+		event = "InsertEnter",
+		dependencies = {
+			"L3MON4D3/LuaSnip",
+			"folke/lazydev.nvim",
+		},
+		---@module 'blink.cmp'
+		---@type blink.cmp.Config
+		opts = {
+			snippets = { preset = "luasnip" },
 
-			cmp.setup({
-				snippet = {
-					expand = function(args)
-						luasnip.lsp_expand(args.body)
-					end,
+			keymap = {
+				preset = "default",
+
+				["<C-p>"] = { "select_prev", "fallback" },
+				["<C-n>"] = { "select_next", "fallback" },
+				["<C-k>"] = { "select_prev", "fallback" },
+				["<C-j>"] = { "select_next", "fallback" },
+
+				["<C-u>"] = { "scroll_documentation_down", "fallback" },
+				["<C-b>"] = { "scroll_documentation_up", "fallback" },
+
+				["<CR>"] = { "accept", "fallback" },
+				["<Tab>"] = { "snippet_forward", "fallback" },
+				["<S-Tab>"] = { "snippet_backward", "fallback" },
+			},
+
+			completion = {
+				list = { selection = { preselect = true } }, -- like confirm({ select = true })
+				menu = { border = "rounded" },
+				documentation = {
+					auto_show = true, -- nvim-cmp shows docs by default, blink doesn't
+					window = { border = "rounded" },
+				},
+				trigger = {
+					show_on_insert = true, -- open the menu when entering insert mode
+				},
+			},
+
+			-- replaces the nvim_lsp_signature_help source
+			signature = {
+				enabled = true,
+				trigger = {
+					enabled = true,
+					show_on_insert = true, -- show when entering insert mode inside a call
+					show_on_insert_on_trigger_character = true,
+					show_on_trigger_character = true, -- ( and ,
+					show_on_keyword = true, -- keep it updated while typing arguments
 				},
 				window = {
-					completion = cmp.config.window.bordered(),
-					-- documentation = cmp.config.window.bordered(),
+					border = "rounded",
+					show_documentation = false, -- compact: signature only
 				},
-				sources = cmp.config.sources({
-					{ name = "nvim_lsp", priority = 50 },
-					{ name = "luasnip", priority = 100 },
-					{ name = "buffer", keyword_length = 3 },
-					{ name = "path" },
-					{ name = "nvim_lsp_signature_help" },
-					{ name = "nvim_lua" },
-					{ name = "lazydev", group_index = 0 },
-				}),
-				mapping = cmp.mapping.preset.insert({
-					["<C-p>"] = cmp.mapping.select_prev_item(cmp_select),
-					["<C-n>"] = cmp.mapping.select_next_item(cmp_select),
-					["<C-k>"] = cmp.mapping.select_prev_item(cmp_select),
-					["<C-j>"] = cmp.mapping.select_next_item(cmp_select),
+			},
 
-					["<C-i>"] = cmp.mapping.scroll_docs(-4),
-					["<C-u>"] = cmp.mapping.scroll_docs(4),
-
-					["<CR>"] = cmp.mapping.confirm({ select = true }),
-					["<Tab>"] = cmp.mapping(function(fallback)
-						if luasnip.expand_or_jumpable() then
-							luasnip.expand_or_jump()
-						else
-							fallback()
-						end
-					end, { "i", "s" }), -- Tab to expand or jump
-					["<S-Tab>"] = cmp.mapping(function(fallback)
-						if luasnip.jumpable(-1) then
-							luasnip.jump(-1)
-						else
-							fallback()
-						end
-					end, { "i", "s" }), -- Shift-Tab to jump backward
-				}),
-			})
-		end,
+			sources = {
+				default = { "lsp", "snippets", "buffer", "path", "lazydev" },
+				providers = {
+					snippets = { score_offset = 100 }, -- was priority = 100; tune to taste
+					buffer = { min_keyword_length = 3 },
+					lazydev = {
+						name = "LazyDev",
+						module = "lazydev.integrations.blink",
+						score_offset = 100,
+					},
+				},
+			},
+		},
 	},
 }
