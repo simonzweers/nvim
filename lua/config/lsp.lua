@@ -110,7 +110,7 @@ end
 -- Server efinitions using *native* vim.lsp.config
 -- ========================================================================
 
-vim.filetype.ad({
+vim.filetype.add({
 	extension = {
 		svelte = "svelte",
 	},
