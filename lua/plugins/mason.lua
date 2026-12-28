@@ -18,7 +18,7 @@ return {
 				"clangd",
 				"pylsp",
 				"gopls",
-				"cmake",
+				"neocmake",
 				"bashls",
 				"zls",
 				"ts_ls",

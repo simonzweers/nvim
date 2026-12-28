@@ -107,12 +107,10 @@ local function on_attach(client, bufnr)
 end
 
 -- ========================================================================
--- Server definitions using *native* vim.lsp.config
+-- Server efinitions using *native* vim.lsp.config
 -- ========================================================================
 
-local cfg = vim.lsp.config
-
-vim.filetype.add({
+vim.filetype.ad({
 	extension = {
 		svelte = "svelte",
 	},
@@ -135,7 +133,7 @@ vim.lsp.config["pylsp"] = { on_attach = on_attach }
 vim.lsp.config["zls"] = { on_attach = on_attach }
 vim.lsp.config["texlab"] = { on_attach = on_attach }
 vim.lsp.config["lua_ls"] = { on_attach = on_attach }
-vim.lsp.config["cmake"] = { on_attach = on_attach }
+vim.lsp.config["neocmakelsp"] = { on_attach = on_attach }
 vim.lsp.config["gopls"] = { on_attach = on_attach }
 vim.lsp.config["bashls"] = { on_attach = on_attach }
 vim.lsp.config["ts_ls"] = { on_attach = on_attach }
@@ -151,7 +149,7 @@ local servers = {
 	"zls",
 	"texlab",
 	"lua_ls",
-	"cmake",
+	"neocmakelsp",
 	"gopls",
 	"bashls",
 	"ts_ls",
