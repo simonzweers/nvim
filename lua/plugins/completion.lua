@@ -33,6 +33,7 @@ return {
 		---@module 'blink.cmp'
 		---@type blink.cmp.Config
 		opts = {
+			-- fuzzy = { sorts = { "exact", "score", "sort_text" } },
 			snippets = { preset = "luasnip" },
 
 			keymap = {
@@ -83,7 +84,6 @@ return {
 			sources = {
 				default = { "lsp", "snippets", "buffer", "path", "lazydev" },
 				providers = {
-					snippets = { score_offset = 100 }, -- was priority = 100; tune to taste
 					buffer = { min_keyword_length = 3 },
 					lazydev = {
 						name = "LazyDev",

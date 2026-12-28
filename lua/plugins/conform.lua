@@ -2,13 +2,15 @@ return {
 	{
 		"stevearc/conform.nvim",
 		opts = {},
-		event = "VeryLazy",
+		event = "BufWritePre",
+		cmd = "ConformInfo",
 		config = function()
 			local conform = require("conform")
 			conform.setup({
 				formatters_by_ft = {
 					cpp = { "clang_format" },
 					c = { "clang_format" },
+					cmake = { "gersemi" },
 					rust = { "rustfmt", lsp_format = "fallback" },
 					lua = { "stylua" },
 					svelte = { "prettier" },
