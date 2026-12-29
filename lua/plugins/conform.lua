@@ -18,6 +18,7 @@ return {
 					typescript = { "prettier" },
 					css = { "prettier" },
 					systemverilog = { "verible" },
+					zig = { "zigfmt" },
 				},
 				formatters = {
 					clang_format = {
