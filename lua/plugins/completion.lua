@@ -1,3 +1,12 @@
+local function in_prose()
+	if vim.tbl_contains({ "markdown", "text", "gitcommit" }, vim.bo.filetype) then
+		return true
+	end
+	local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+	local ok, node = pcall(vim.treesitter.get_node, { pos = { row - 1, math.max(col - 1, 0) } })
+	return ok and node ~= nil and node:type():find("comment") ~= nil
+end
+
 return {
 	{
 		"L3MON4D3/LuaSnip",
@@ -55,7 +64,12 @@ return {
 
 			completion = {
 				list = { selection = { preselect = true } }, -- like confirm({ select = true })
-				menu = { border = "rounded" },
+				menu = {
+					border = "rounded",
+					auto_show = function()
+						return not in_prose()
+					end,
+				},
 				documentation = {
 					auto_show = true, -- nvim-cmp shows docs by default, blink doesn't
 					window = { border = "rounded" },
